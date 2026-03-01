@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>AI Analysis | NeuralPath</title>
+
+<style>
+body{
+margin:0;
+font-family:Segoe UI;
+background:linear-gradient(135deg,#0f172a,#1e293b);
+color:white;
+}
+
+/* sidebar */
+.sidebar{
+position:fixed;
+width:220px;
+height:100%;
+background:#020617;
+padding-top:80px;
+}
+
+.sidebar a{
+display:block;
+padding:15px 25px;
+color:#cbd5e1;
+text-decoration:none;
+}
+
+.sidebar a:hover{
+background:#1e293b;
+color:#7c83ff;
+}
+.sidebar a.active{
+  background:#1e293b;
+  color:#38bdf8;
+  border-left:4px solid #38bdf8;
+}
+
+/* topbar */
+.topbar{
+position:fixed;
+top:0;
+left:220px;
+right:0;
+height:70px;
+padding:0 30px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+background:#020617;
+border-bottom:1px solid #1e293b;
+z-index:1000;
+}
+.container{
+margin-left:220px;
+padding:100px 40px 40px 40px;
+}
+
+.card{
+background:#111827;
+padding:30px;
+border-radius:12px;
+margin-bottom:25px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="sidebar">
+<a href="/overview">🏠 Overview</a>
+<a href="/analysis" class="active">🧠 AI Analysis</a>
+<a href="/jobs">💼 Job Matches</a>
+<a href="/report">📊 Career Report</a>
+<a href="/logout">🚪 Logout</a>
+</div>
+
+<div class="topbar">
+
+  <!-- LEFT : NeuralPath -->
+  <h2 style="color:#a5b4fc;">NeuralPath</h2>
+
+  <!-- CENTER : Page Title -->
+  <h3>AI Deep Analysis</h3>
+
+  <!-- RIGHT : Username -->
+  <div>👤 {{username}}</div>
+
+</div>
+<div class="container">
+
+<div class="card">
+<h3>Detected Skills</h3>
+{% for s in data.skills %}
+<p>✔ {{s}}</p>
+{% endfor %}
+</div>
+
+<div class="card">
+<h3>Strength Analysis</h3>
+{% for s in data.strengths %}
+<p>✅ {{s}}</p>
+{% endfor %}
+</div>
+
+<div class="card">
+<h3>Weakness Analysis</h3>
+{% for w in data.weaknesses %}
+<p>⚠ {{w}}</p>
+{% endfor %}
+</div>
+
+</div>
+
+<body>
+
+
+</html>

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Analyzing Resume...</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: linear-gradient(135deg,#020617,#0f172a);
+            font-family: 'Segoe UI', sans-serif;
+            color: #e2e8f0;
+            flex-direction: column;
+            text-align: center;
+        }
+
+        /* ===== Spinner Glass Circle ===== */
+        .spinner {
+            width: 120px;
+            height: 120px;
+            border: 12px solid rgba(255,255,255,0.1);
+            border-top: 12px solid #38bdf8; /* bright blue accent */
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            box-shadow: 0 0 25px rgba(56,189,248,0.4), 0 0 50px rgba(56,189,248,0.2) inset;
+            margin-bottom: 30px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        h1 {
+            font-size: 28px;
+            color: #38bdf8;
+            margin-bottom: 10px;
+        }
+
+        p {
+            font-size: 18px;
+            line-height: 1.6;
+            max-width: 400px;
+            color: #cbd5e1;
+        }
+        /* ===== Sidebar ===== */
+.sidebar{
+position:fixed;
+left:0;
+top:0;
+width:220px;
+height:100%;
+background:#020617;
+padding-top:80px;
+}
+
+.sidebar a{
+display:block;
+padding:15px 25px;
+color:#cbd5e1;
+text-decoration:none;
+}
+
+.sidebar a:hover{
+background:#1e293b;
+color:#38bdf8;
+}
+
+/* ===== Topbar ===== */
+.topbar{
+position:fixed;
+top:0;
+left:220px;
+right:0;
+height:70px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:0 30px;
+background:#020617;
+border-bottom:1px solid #1e293b;
+}
+
+/* ===== Main Content ===== */
+.main{
+margin-left:220px;
+padding-top:100px;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+height:100vh;
+}
+
+
+    </style>
+</head>
+<body>
+    <!-- SIDEBAR -->
+<div class="sidebar">
+<a href="/overview">🏠 Overview</a>
+<a href="/analysis">🧠 AI Analysis</a>
+<a href="/jobs">💼 Job Matches</a>
+<a href="/report">📊 Career Report</a>
+<a href="/logout">🚪 Logout</a>
+</div>
+
+<!-- TOPBAR -->
+<div class="topbar">
+<h2 style="color:#a5b4fc;">NeuralPath</h2>
+<h3>Analyzing Resume</h3>
+<div>👤 {{username}}</div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="main">
+
+
+    <div class="spinner"></div>
+    <h1>Analyzing your resume...</h1>
+    <p>The NeuralPath AI engine is evaluating your resume for skills, strengths, weaknesses, and career recommendations.</p>
+
+    <script>
+        // Redirect to dashboard after 3 seconds
+        setTimeout(function(){
+            window.location.href = "/dashboard";
+        }, 3000);
+    </script>
+
+</body>
+</html>

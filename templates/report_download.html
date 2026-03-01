@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>NeuralPath Career Report</title>
+    <style>
+
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    background:#f1f5f9;   /* light background */
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+}
+
+/* WHITE GLASS CARD */
+.glass-card{
+    background:white;
+    border-radius:18px;
+    padding:45px;
+    width:85%;
+    max-width:900px;
+    box-shadow:
+        0 10px 30px rgba(0,0,0,0.12);
+}
+
+/* TITLE */
+h1{
+    text-align:center;
+    color:#0f172a;
+}
+
+/* SECTION HEADINGS */
+h3{
+    color:#2563eb;
+    margin-top:25px;
+}
+
+/* TEXT */
+p, li{
+    color:#334155;
+    line-height:1.8;
+}
+
+/* SCORE */
+.score{
+    font-size:22px;
+    font-weight:bold;
+    color:#16a34a;
+}
+
+/* BUTTON */
+.btn{
+    margin-top:30px;
+    padding:12px 22px;
+    border:none;
+    border-radius:8px;
+    background:#2563eb;
+    color:white;
+    cursor:pointer;
+}
+
+.btn:hover{
+    background:#1d4ed8;
+}
+
+</style>
+
+   
+</head>
+
+<body>
+
+<div class="glass-card">
+
+    <h1>NeuralPath AI Career Report</h1>
+
+    <p class="score">ATS Score : {{ data.score }}%</p>
+
+    <h3>Summary</h3>
+    <p>{{ data.summary }}</p>
+
+    <h3>Skills Detected</h3>
+    <ul>
+        {% for skill in data.skills %}
+        <li>{{ skill }}</li>
+        {% endfor %}
+    </ul>
+
+    <h3>Strengths</h3>
+    <ul>
+        {% for s in data.strengths %}
+        <li>{{ s }}</li>
+        {% endfor %}
+    </ul>
+
+    <h3>Weaknesses</h3>
+    <ul>
+        {% for w in data.weaknesses %}
+        <li>{{ w }}</li>
+        {% endfor %}
+    </ul>
+
+    <h3>Recommended Careers</h3>
+    <ul>
+        {% for j in data.jobs %}
+        <li>{{ j }}</li>
+        {% endfor %}
+    </ul>
+
+    <a href="/dashboard">
+        <button class="btn">Back to Dashboard</button>
+    </a>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Create Account | NeuralPath</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+
+/* ===== BODY ===== */
+body{
+    margin:0;
+    font-family:'Poppins',sans-serif;
+    background:radial-gradient(circle at top right,#1e1b4b,#020617 65%);
+    color:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+/* ===== NAVBAR ===== */
+.navbar{
+    position:fixed;
+    top:0;
+    width:100%;
+    padding:20px 50px;
+    display:flex;
+    justify-content:space-between;
+    background:rgba(2,6,23,.85);
+}
+
+.logo{
+    font-size:24px;
+    font-weight:700;
+    color:#a5b4fc;
+}
+
+/* ===== CARD ===== */
+.card{
+    background:#111827;
+    padding:45px;
+    border-radius:16px;
+    width:380px;
+    box-shadow:0 0 40px rgba(124,131,255,.25);
+    text-align:center;
+}
+
+/* TITLE */
+h2{
+    margin-bottom:25px;
+    font-weight:600;
+}
+
+/* INPUT */
+.input-box{
+    position:relative;
+}
+
+input{
+    width:100%;
+    padding:14px;
+    margin:12px 0;
+    border-radius:10px;
+    border:none;
+    outline:none;
+    font-size:16px;
+}
+
+/* ===== EYE ICON ===== */
+.eye{
+    position:absolute;
+    right:12px;
+    top:50%;
+    transform:translateY(-50%);
+    cursor:pointer;
+    font-size:22px;
+}
+
+/* BUTTON */
+button{
+    width:100%;
+    padding:14px;
+    margin-top:20px;
+    border:none;
+    border-radius:30px;
+    font-size:18px;
+    font-weight:600;
+    color:white;
+    background:linear-gradient(90deg,#7c83ff,#a855f7);
+    cursor:pointer;
+    transition:.3s;
+}
+
+button:hover{
+    transform:scale(1.05);
+    box-shadow:0 0 25px rgba(168,85,247,.6);
+}
+
+/* LINK */
+.link{
+    margin-top:18px;
+    font-size:15px;
+}
+
+.link a{
+    color:#a5b4fc;
+    text-decoration:none;
+}
+
+.link a:hover{
+    text-decoration:underline;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <div class="logo">NeuralPath</div>
+</div>
+
+<!-- CREATE CARD -->
+<div class="card">
+
+<h2>Create Neural Identity</h2>
+
+<form action="/identity">
+
+<input type="text" placeholder="Username" required>
+
+<input type="email" placeholder="Email Address" required>
+<div class="input-box">
+    <input type="password" id="password" name="password" placeholder="Enter Password" required>
+    <span class="eye" id="togglePassword">
+        <i class="fa-solid fa-eye"></i>
+    </span>
+</div>
+
+<button type="submit">Create Account</button>
+
+</form>
+
+<div class="link">
+Already have an account?
+<a href="/identity">Login</a>
+</div>
+
+</div>
+
+<script>
+
+/* ===== PASSWORD TOGGLE ===== */
+document.getElementById("togglePassword").addEventListener("click", function() {
+    const pass = document.getElementById("password");
+
+    if(pass.type === "password"){
+        pass.type = "text";
+        this.innerHTML = '<i class="fa-solid fa-eye-slash"></i>';
+    } else {
+        pass.type = "password";
+        this.innerHTML = '<i class="fa-solid fa-eye"></i>';
+    }
+});
+</script>
+
+</body>
+</html>

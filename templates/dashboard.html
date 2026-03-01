@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>NeuralPath Dashboard</title>
+
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+    /* ===== GLASS SUMMARY CARD ===== */
+
+.glass-card{
+background:rgba(255,255,255,0.06);
+backdrop-filter:blur(18px);
+-webkit-backdrop-filter:blur(18px);
+
+border:1px solid rgba(255,255,255,0.12);
+border-radius:18px;
+
+box-shadow:
+0 8px 32px rgba(0,0,0,0.25),
+inset 0 0 20px rgba(255,255,255,0.05);
+
+padding:45px;
+margin:30px auto;
+max-width:900px;
+transition:.4s;
+}
+
+.glass-card:hover{
+transform:translateY(-5px);
+box-shadow:
+0 12px 40px rgba(56,189,248,.25);
+}
+
+/* summary text */
+.summary-text{
+font-size:19px;
+line-height:2;
+color:#e2e8f0;
+white-space:pre-line;
+}
+
+/* glass title */
+.glass-title{
+font-size:28px;
+color:#38bdf8;
+margin-bottom:20px;
+letter-spacing:1px;
+}
+/* ===== COLORED GLASS CARDS ===== */
+
+.glass-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+gap:25px;
+margin-top:30px;
+}
+
+.glass-box{
+padding:30px;
+border-radius:18px;
+backdrop-filter:blur(18px);
+-webkit-backdrop-filter:blur(18px);
+border:1px solid rgba(255,255,255,0.12);
+box-shadow:0 8px 30px rgba(0,0,0,.25);
+transition:.4s;
+text-align:left;
+}
+
+.glass-box:hover{
+transform:translateY(-6px);
+}
+
+/* different soft colors */
+.glass-blue{
+background:rgba(56,189,248,0.10);
+}
+
+.glass-purple{
+background:rgba(139,92,246,0.10);
+}
+
+.glass-green{
+background:rgba(34,197,94,0.10);
+}
+
+.glass-orange{
+background:rgba(251,146,60,0.10);
+}
+
+.glass-box h3{
+margin-bottom:12px;
+color:#38bdf8;
+font-size:22px;
+}
+
+.glass-box p{
+line-height:1.8;
+color:#e2e8f0;
+font-size:17px;
+}
+
+
+/* ===== BODY ===== */
+body{
+margin:0;
+font-family:'Segoe UI',sans-serif;
+background:linear-gradient(135deg,#020617,#0f172a);
+color:white;
+}
+
+/* ===== SIDEBAR ===== */
+.sidebar{
+position:fixed;
+left:0;
+top:0;
+height:100%;
+width:230px;
+background:#0f172a;
+padding-top:90px;
+box-shadow:4px 0 20px rgba(0,0,0,.5);
+}
+
+.brand{
+text-align:center;
+font-size:24px;
+font-weight:bold;
+color:#38bdf8;
+margin-bottom:40px;
+letter-spacing:2px;
+}
+
+.nav-item{
+display:block;
+padding:16px 25px;
+color:#cbd5e1;
+text-decoration:none;
+font-size:18px;
+transition:.3s;
+}
+
+.nav-item:hover{
+background:#1e293b;
+color:#38bdf8;
+padding-left:35px;
+}
+
+.active{
+background:#1e293b;
+color:#38bdf8;
+border-left:4px solid #38bdf8;
+}
+
+.logout{
+position:absolute;
+bottom:20px;
+width:100%;
+color:#f87171;
+}
+
+/* ===== TOPBAR ===== */
+.topbar{
+margin-left:230px;
+padding:20px 40px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+border-bottom:1px solid #1f2937;
+}
+
+.logo{
+font-size:26px;
+font-weight:bold;
+color:#38bdf8;
+}
+
+.user{
+font-size:20px;
+color:#e2e8f0;
+}
+
+/* ===== MAIN ===== */
+.container{
+margin-left:230px;
+padding:40px;
+text-align:center;
+}
+
+/* ===== CARD ===== */
+.card{
+background:#111827;
+margin:25px auto;
+padding:40px;
+border-radius:14px;
+width:90%;
+max-width:900px;
+box-shadow:0 0 25px rgba(56,189,248,.15);
+}
+
+h1{font-size:42px;}
+h2{font-size:30px;}
+h3{font-size:26px;color:#38bdf8;}
+
+p{
+font-size:19px;
+line-height:1.9;
+}
+
+/* ===== SUMMARY ===== */
+.summary{
+font-size:20px;
+line-height:2;
+white-space:pre-line;
+}
+
+/* ===== CHART ===== */
+.chart-box{
+width:260px;
+margin:auto;
+}
+
+/* ===== BUTTON ===== */
+button{
+padding:14px 26px;
+margin:12px;
+border:none;
+border-radius:8px;
+background:linear-gradient(45deg,#38bdf8,#6366f1);
+color:white;
+font-size:17px;
+cursor:pointer;
+transition:.3s;
+}
+
+button:hover{
+transform:scale(1.05);
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ===== SIDEBAR ===== -->
+<div class="sidebar">
+
+<div class="brand">NeuralPath</div>
+
+<a href="/overview" class="nav-item active">🏠 Overview</a>
+
+<a href="/upload" class="nav-item">📄 Upload Resume</a>
+
+<a href="/analysis" class="nav-item">🧠 AI Analysis</a>
+
+<a href="/jobs" class="nav-item">💼 Job Matches</a>
+
+<a href="/report" class="nav-item">📊 Career Report</a>
+
+<a href="/logout" class="nav-item logout">🚪 Logout</a>
+
+
+</div>
+
+<!-- ===== TOPBAR ===== -->
+<div class="topbar">
+
+<div class="logo">NeuralPath Intelligence</div>
+
+<div style="display:flex;align-items:center;gap:20px;">
+
+<div class="user">
+👤 {{ session.get('user','Guest') }}
+</div>
+
+<a href="/logout">
+<button style="
+padding:8px 18px;
+background:#ef4444;
+border:none;
+border-radius:6px;
+color:white;
+cursor:pointer;">
+Logout
+</button>
+</a>
+
+</div>
+
+</div>
+<!-- ===== CONTENT ===== -->
+<div class="container">
+
+<h1>AI Resume Intelligence Report</h1>
+
+<div class="card">
+<h2>ATS Score : {{data.score}}%</h2>
+</div>
+
+<div class="card">
+<h3>Detected Skills</h3>
+{% for s in data.skills %}
+<p>✔ {{s}}</p>
+{% endfor %}
+</div>
+
+<div class="card">
+<h3>Strength Analysis</h3>
+{% for s in data.strengths %}
+<p>✅ {{s}}</p>
+{% endfor %}
+</div>
+
+<div class="card">
+<h3>Weakness Analysis</h3>
+{% for w in data.weaknesses %}
+<p>⚠ {{w}}</p>
+{% endfor %}
+</div>
+
+<div class="card">
+<h3>Recommended Career Paths</h3>
+{% for j in data.jobs %}
+<p>💼 {{j}}</p>
+{% endfor %}
+</div>
+
+<!-- ===== SUMMARY ===== -->
+ <!-- ===== NEURALPATH AI CAREER SUMMARY ===== -->
+
+<h2 style="margin-top:40px;">🧠 NeuralPath AI Career Summary</h2>
+
+<div class="glass-grid">
+
+<!-- PROFILE OVERVIEW -->
+<div class="glass-box glass-blue">
+<h3>📊 Profile Overview</h3>
+<p>
+Your resume demonstrates structured presentation and strong academic
+alignment with modern technology roles. NeuralPath AI detected
+industry-relevant keywords and ATS-friendly formatting patterns,
+indicating recruiter readability and professional organization.
+</p>
+</div>
+
+<!-- SKILL INTELLIGENCE -->
+<div class="glass-box glass-purple">
+<h3>🧩 Skill Intelligence</h3>
+<p>
+The AI engine identified technical competencies aligned with
+software development ecosystems. Skill distribution suggests
+adaptability toward backend systems, web technologies,
+and AI-assisted development workflows.
+Continuous skill expansion will significantly increase job match accuracy.
+</p>
+</div>
+
+<!-- CAREER STRENGTH -->
+<div class="glass-box glass-green">
+<h3>🚀 Career Strength Analysis</h3>
+<p>
+Strong learning capability, logical resume flow, and clear
+technical exposure indicate high growth potential.
+The profile reflects problem-solving ability and readiness
+for collaborative development environments used in
+modern organizations.
+</p>
+</div>
+
+<!-- IMPROVEMENT PLAN -->
+<div class="glass-box glass-orange">
+<h3>📈 Improvement Roadmap</h3>
+<p>
+Adding certifications, measurable achievements, and internship
+experience will enhance recruiter confidence.
+Portfolio visibility and quantified project outcomes can
+increase ATS ranking and hiring probability substantially.
+</p>
+</div>
+
+</div>
+
+<br>
+
+<div style="text-align:center;">
+<a href="/download">
+<button>⬇ Download Full Career Report</button>
+</a>
+</div>
+
+<!-- ===== PIE CHART ===== -->
+<div class="card">
+
+<h3>Resume Intelligence Distribution</h3>
+
+<div class="chart-box">
+<canvas id="pie"></canvas>
+</div>
+
+</div>
+
+</div>
+<script>
+new Chart(document.getElementById("pie"), {
+    type: 'pie',
+    data: {
+        labels: ['Skills','Projects','Experience','ATS Format'],
+        datasets: [{
+            data: [40,25,20,15],
+            backgroundColor: [
+                '#38bdf8', // Skills
+                '#a855f7', // Projects
+                '#facc15', // Experience
+                '#ef4444'  // ATS Format
+            ]
+        }]
+    },
+    options: {
+        responsive: true,
+        plugins: {
+            legend: {
+                labels: {
+                    color: '#ffffff', // <-- This makes labels white
+                    font: {
+                        size: 14
+                    }
+                }
+            }
+        }
+    }
+});
+</script>
+
+
+</body>
+</html>

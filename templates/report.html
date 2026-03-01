@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Career Report | NeuralPath</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Segoe UI;
+    background:#020617;
+    color:white;
+}
+
+/* ===== SIDEBAR ===== */
+.sidebar{
+    position:fixed;
+    left:0;
+    top:0;
+    width:220px;
+    height:100vh;
+    background:#020617;
+    padding-top:80px;
+}
+
+.sidebar a{
+    display:block;
+    padding:15px 25px;
+    color:#cbd5e1;
+    text-decoration:none;
+}
+
+.sidebar a:hover{
+    background:#1e293b;
+    color:#7c83ff;
+}
+
+.sidebar a.active{
+    background:#1e293b;
+    color:#7c83ff;
+}
+
+/* ===== MAIN CONTENT ===== */
+.container{
+    margin-left:220px;   /* IMPORTANT */
+    padding:40px;
+}
+
+.card{
+    background:#111827;
+    padding:35px;
+    border-radius:12px;
+    margin-bottom:20px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+    <a href="/overview">🏠 Overview</a>
+    <a href="/analysis">🧠 AI Analysis</a>
+    <a href="/jobs">💼 Job Matches</a>
+    <a href="/report" class="active">📊 Career Report</a>
+    <a href="/logout">🚪 Logout</a>
+</div>
+
+<!-- CONTENT -->
+<div class="container">
+
+<h1>Career Intelligence Report</h1>
+
+<div class="card">
+<h3>ATS Score</h3>
+<p>{{ data.score }}%</p>
+</div>
+
+<div class="card">
+<h3>Skills</h3>
+{% for s in data.skills %}
+<p>✔ {{s}}</p>
+{% endfor %}
+</div>
+
+<div class="card">
+<h3>Strengths</h3>
+{% for s in data.strengths %}
+<p>✅ {{s}}</p>
+{% endfor %}
+</div>
+
+<div class="card">
+<h3>Weaknesses</h3>
+{% for w in data.weaknesses %}
+<p>⚠ {{w}}</p>
+{% endfor %}
+</div>
+
+<div class="card">
+<h3>Recommended Jobs</h3>
+{% for j in data.jobs %}
+<p>💼 {{j}}</p>
+{% endfor %}
+</div>
+
+<div class="card">
+<h3>Summary</h3>
+<p style="white-space:pre-line;">
+{{ data.summary }}
+</p>
+</div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Job Matches | NeuralPath</title>
+
+<style>
+body{
+margin:0;
+font-family:Segoe UI;
+background:#0f172a;
+color:white;
+}
+
+.sidebar{
+position:fixed;
+width:220px;
+height:100%;
+background:#020617;
+padding-top:80px;
+}
+
+.sidebar a{
+display:block;
+padding:15px 25px;
+color:#cbd5e1;
+text-decoration:none;
+}
+.sidebar a.active {
+    background:#1e293b;
+    color:#7c83ff;
+}
+
+.sidebar a:hover{
+background:#1e293b;
+color:#7c83ff;
+}
+
+.container{
+margin-left:220px;
+padding:40px;
+}
+
+.job{
+background:#111827;
+padding:25px;
+margin-bottom:20px;
+border-radius:10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="sidebar">
+<a href="/overview">🏠 Overview</a>
+<a href="/analysis">🧠 AI Analysis</a>
+<a href="/jobs" class="active">💼 Job Matches</a>
+<a href="/report">📊 Career Report</a>
+<a href="/logout">🚪 Logout</a>
+</div>
+
+<div class="container">
+
+<h1>AI Recommended Jobs</h1>
+
+{% for job in data.jobs %}
+<div class="job">
+<h3>💼 {{job}}</h3>
+<p>AI matched this role based on skills and ATS compatibility.</p>
+</div>
+{% endfor %}
+
+</div>
+
+</body>
+<!-- SIDEBAR -->
+<div class="sidebar">
+    <a href="/overview">🏠 Overview</a>
+    <a href="/analysis">🧠 AI Analysis</a>
+    <a href="/jobs">💼 Job Matches</a>
+    <a href="/report" class="active">📊 Career Report</a>
+    <a href="/logout">🚪 Logout</a>
+</div>
+
+<!-- TOPBAR -->
+<div class="topbar">
+    <h2>Career Report</h2>
+    <div>👤 {{username}}</div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="container">
+    <!-- Your existing cards/content goes here -->
+</div>
+</html>
