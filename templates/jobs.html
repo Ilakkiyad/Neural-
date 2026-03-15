@@ -65,31 +65,26 @@ border-radius:10px;
 
 {% for job in data.jobs %}
 <div class="job">
+
 <h3>💼 {{job}}</h3>
+
 <p>AI matched this role based on skills and ATS compatibility.</p>
+
+<a href="https://www.linkedin.com/jobs/search/?keywords={{job}}" target="_blank">
+
+<button style="padding:10px 18px;background:#38bdf8;border:none;border-radius:8px;color:black;cursor:pointer;">
+
+View Jobs on LinkedIn
+
+</button>
+
+</a>
+
 </div>
 {% endfor %}
 
 </div>
 
-</body>
-<!-- SIDEBAR -->
-<div class="sidebar">
-    <a href="/overview">🏠 Overview</a>
-    <a href="/analysis">🧠 AI Analysis</a>
-    <a href="/jobs">💼 Job Matches</a>
-    <a href="/report" class="active">📊 Career Report</a>
-    <a href="/logout">🚪 Logout</a>
-</div>
 
-<!-- TOPBAR -->
-<div class="topbar">
-    <h2>Career Report</h2>
-    <div>👤 {{username}}</div>
-</div>
-
-<!-- MAIN CONTENT -->
-<div class="container">
-    <!-- Your existing cards/content goes here -->
 </div>
 </html>

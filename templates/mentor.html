@@ -1,0 +1,24 @@
+async function sendMessage() {
+    const inputField = document.getElementById("user-input"); // Change ID to match your HTML
+    const message = inputField.value;
+    
+    if (!message) return;
+
+    // Optional: Add user message to UI here
+
+    const response = await fetch("/chatbot", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ message: message }),
+    });
+
+    const data = await response.json();
+    
+    // Display the AI reply in your chat window
+    const chatWindow = document.getElementById("chat-window");
+    chatWindow.innerHTML += `<p><strong>AI:</strong> ${data.reply}</p>`;
+    
+    inputField.value = ""; // Clear input
+}

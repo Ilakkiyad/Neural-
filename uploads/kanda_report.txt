@@ -3,7 +3,7 @@ NEURALPATH AI CAREER REPORT
 
 User: kanda
 
-ATS Score: 94%
+ATS Score: 87%
 
 Skills:
 Basic Skills Detected
@@ -21,7 +21,7 @@ Summary:
 
 NEURALPATH LEVEL-2 AI CAREER INTELLIGENCE REPORT
 
-ATS SCORE : 94%
+ATS SCORE : 87%
 
 The NeuralPath AI engine evaluated resume structure,
 skill relevance, ATS compatibility, and industry alignment.

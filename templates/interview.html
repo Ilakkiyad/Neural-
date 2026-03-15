@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+
+<title>AI Interview Preparation</title>
+
+<style>
+
+body{
+margin:0;
+font-family:'Poppins',sans-serif;
+background:radial-gradient(circle at top right,#1e1b4b,#020617 60%);
+color:white;
+padding:40px;
+}
+
+.container{
+max-width:900px;
+margin:auto;
+}
+
+.question-card{
+background:rgba(255,255,255,0.08);
+padding:20px;
+border-radius:10px;
+margin-bottom:20px;
+}
+
+textarea{
+width:100%;
+height:80px;
+margin-top:10px;
+padding:10px;
+border-radius:8px;
+border:none;
+}
+
+button{
+margin-top:10px;
+margin-right:10px;
+padding:10px 18px;
+border:none;
+border-radius:6px;
+background:linear-gradient(90deg,#7c83ff,#a855f7);
+color:white;
+cursor:pointer;
+}
+
+.answer{
+display:none;
+margin-top:10px;
+color:#a3e635;
+}
+
+</style>
+
+<script>
+
+function showAnswer(id){
+
+let ans=document.getElementById("answer"+id);
+
+if(ans.style.display==="none"){
+ans.style.display="block";
+}else{
+ans.style.display="none";
+}
+
+}
+
+</script>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>AI Interview Preparation</h2>
+<p style="color:#94a3b8;">Practice AI-generated questions based on your resume and general interview topics.</p>
+
+<form method="POST">
+<button type="submit">Generate Interview Questions</button>
+</form>
+
+<br>
+{% for q in questions %}
+<div class="question-card" style="border-left: 5px solid #7c83ff;">
+    <span style="color: #a855f7; font-weight: bold; font-size: 0.8rem;">{{q.skill}}</span>
+    <h3 style="margin-top: 5px;">Question {{loop.index}}</h3>
+    <p style="font-size: 1.1rem;">{{q.q}}</p>
+
+    <textarea id="user-ans-{{loop.index}}" placeholder="Type your answer here..."></textarea>
+    
+    <div style="margin-top: 10px;">
+        <button 
+    type="button"
+    onclick="checkUserAnswer({{loop.index}})" 
+    data-answer="{{ q.a }}" 
+    id="btn-{{loop.index}}">
+    Submit Answer
+</button>
+<button type="button" onclick="toggleAnswer({{loop.index}})" style="background: rgba(255,255,255,0.1);">
+Show / Hide Model Answer
+</button>
+
+    </div>
+
+    <div id="feedback-{{loop.index}}" style="margin-top: 15px; padding: 10px; border-radius: 5px; font-weight: bold; display: none;"></div>
+
+    <div id="answer{{loop.index}}" style="display:none; margin-top: 15px; background: rgba(163, 230, 53, 0.1); padding: 15px; border-radius: 8px;">
+        <p style="color: #a3e635; margin: 0;"><b>Model Answer:</b></p>
+        <p style="margin: 5px 0;">{{q.a}}</p>
+        <p style="font-size: 0.8rem; color: #94a3b8;"><b>AI Accuracy Target:</b> {{q.score}}%</p>
+    </div>
+</div>
+{% endfor %}
+<br>
+
+<a href="/dashboard" style="color:#cbd5e1;">Back to Dashboard</a>
+
+</div>
+<script>
+function toggleAnswer(id) {
+    let ans = document.getElementById("answer" + id);
+    ans.style.display = (ans.style.display === "none" || ans.style.display === "") ? "block" : "none";
+}
+
+function checkUserAnswer(id) {
+    // 1. Get the user's input
+    const userInput = document.getElementById("user-ans-" + id).value.trim().toLowerCase();
+    
+    // 2. Get the correct answer from the button's data attribute
+    const modelAnswer = document.getElementById("btn-" + id).getAttribute("data-answer").toLowerCase();
+    
+    const feedback = document.getElementById("feedback-" + id);
+
+    // 3. Logic to check for matching keywords
+    const keyWords = modelAnswer.split(" ").filter(w => w.length > 4);
+    let matches = 0;
+    keyWords.forEach(word => {
+        if(userInput.includes(word)) matches++;
+    });
+
+    feedback.style.display = "block";
+
+    if (userInput.length < 15) {
+        feedback.innerText = "⚠️ Your answer is a bit short. Try to explain more!";
+        feedback.style.backgroundColor = "rgba(245, 158, 11, 0.2)";
+        feedback.style.color = "#fbbf24";
+    } else if (matches >= 2) {
+        feedback.innerText = "✅ Excellent! Your answer is technically accurate.";
+        feedback.style.backgroundColor = "rgba(16, 185, 129, 0.2)";
+        feedback.style.color = "#a3e635";
+    } else {
+        feedback.innerText = "❌ Not quite. Try to use more technical terms or check the model answer.";
+        feedback.style.backgroundColor = "rgba(239, 68, 68, 0.2)";
+        feedback.style.color = "#f87171";
+    }
+}
+</script>
+
+</body>
+</html>

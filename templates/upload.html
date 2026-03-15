@@ -18,7 +18,9 @@ color:white;
 display:flex;
 justify-content:center;
 align-items:center;
-height:100vh;
+flex-direction:column;
+min-height:100vh;
+padding-top:80px;
 }
 
 /* ===== NAVBAR ===== */
@@ -51,7 +53,7 @@ background:#111827;
 padding:50px;
 border-radius:18px;
 width:92%;
-max-width:560px;
+max-width:700px;
 text-align:center;
 box-shadow:0 0 35px rgba(0,229,255,.15);
 animation:fadeIn .8s ease;
@@ -115,7 +117,7 @@ transition:.4s;
 
 /* ===== BUTTON ===== */
 button{
-width:100%;
+width:auto;
 padding:15px;
 margin-top:25px;
 font-size:18px;
@@ -151,10 +153,16 @@ to{opacity:1; transform:translateY(0);}
 </div>
 
 <!-- CARD -->
-<div class="card">
+<div class="card" id="mainCard">
+    <h1>Neural Intelligence</h1>
+    <p class="subtitle">Upload your PDF or build a professional profile</p>
 
-<h1>Upload Resume</h1>
-<p class="subtitle">Drag & Drop your Resume for AI Neural Analysis</p>
+    <div style="display: flex; gap: 10px; margin-bottom: 25px;">
+        <button type="button" onclick="showSection('upload')" id="btn-upload" style="margin:0; flex:1; background: #7c83ff;">Upload PDF</button>
+        <button type="button" onclick="showSection('build')" id="btn-build" style="margin:0; flex:1; background: rgba(255,255,255,0.1); border: 1px solid #1f2937;">Build New</button>
+    </div>
+
+   <div id="section-upload" style="display:none;">
 
 <form id="uploadForm" action="/analyze" method="POST" enctype="multipart/form-data">
 
@@ -172,6 +180,112 @@ to{opacity:1; transform:translateY(0);}
 <button type="submit">🚀 Start Neural Analysis</button>
 
 </form>
+
+</div>
+
+    <div id="section-build" style="display: none; text-align: left; max-height: 400px; overflow-y: auto; padding-right: 10px;">
+        <style>
+            .input-group { margin-bottom: 15px; }
+            .input-group label { display: block; color: #00e5ff; font-size: 14px; margin-bottom: 5px; }
+            .input-group input,
+.input-group textarea{
+width:100%;
+padding:12px;
+background:#020617;
+border:1px solid #1f2937;
+color:white;
+border-radius:8px;
+font-family:inherit;
+}
+
+.input-group textarea{
+height:90px;
+resize:none;
+}
+        </style>
+        
+      <div class="builder-grid">
+
+<div style="display:flex; flex-direction:column; gap:18px;">
+
+<div class="input-group">
+<label>Full Name</label>
+<input type="text" id="name">
+</div>
+
+<div class="input-group">
+<label>Job Title</label>
+<input type="text" id="title">
+</div>
+
+<div class="input-group">
+<label>Phone</label>
+<input type="text" id="phone">
+</div>
+
+<div class="input-group">
+<label>Email</label>
+<input type="text" id="email">
+</div>
+
+<div class="input-group">
+<label>Address</label>
+<input type="text" id="address">
+</div>
+
+<div class="input-group">
+<label>Profile Summary</label>
+<textarea id="summary"></textarea>
+</div>
+
+<div class="input-group">
+<label>Education</label>
+<textarea id="edu"></textarea>
+</div>
+
+<div class="input-group">
+<label>Work Experience</label>
+<textarea id="work_exp"></textarea>
+</div>
+
+<div class="input-group">
+<label>Skills (comma separated)</label>
+<input type="text" id="skills">
+</div>
+
+<div class="input-group">
+<label>Languages</label>
+<input type="text" id="languages">
+</div>
+
+<button type="button" onclick="generateResume()">
+✨ Generate & Preview
+</button>
+
+</div>
+
+
+</div> <!-- builder-grid -->
+
+</div> <!-- section-build -->
+
+</div>
+
+<div id="section-preview" style="display:none; text-align:center; margin-top:120px;">
+
+<div id="resume-paper"></div>
+
+<div style="margin-top:30px;">
+
+<button onclick="downloadResume()" style="width:250px; margin-right:10px;">
+📥 Download PDF
+</button>
+
+<button onclick="goBack()" style="width:250px;">
+⬅ Back to Neural Intelligence
+</button>
+
+</div>
 
 </div>
 
@@ -227,6 +341,119 @@ clearInterval(interval);
 },150);
 
 });
+
+function showSection(type){
+
+const upload=document.getElementById("section-upload");
+const build=document.getElementById("section-build");
+
+upload.style.display="none";
+build.style.display="none";
+
+if(type==="upload"){
+upload.style.display="block";
+}
+
+if(type==="build"){
+build.style.display="block";
+}
+
+}
+
+function generateResume(){
+
+const name = document.getElementById("name").value;
+const title = document.getElementById("title").value;
+const phone = document.getElementById("phone").value;
+const email = document.getElementById("email").value;
+const address = document.getElementById("address").value;
+const summary = document.getElementById("summary").value;
+const education = document.getElementById("edu").value;
+const experience = document.getElementById("work_exp").value;
+const skills = document.getElementById("skills").value.split(",");
+
+let skillHTML="";
+skills.forEach(skill=>{
+skillHTML += `<li>${skill}</li>`;
+});
+
+const resumeHTML = `
+<div style="background:white;color:#333;width:800px;margin:auto;padding:40px;font-family:Arial">
+
+<h1 style="text-align:center;font-size:38px">${name}</h1>
+
+<p style="text-align:center;color:#555">${title}</p>
+
+<p style="text-align:center">
+📞 ${phone} | ✉ ${email} | 📍 ${address}
+</p>
+
+<h2>ABOUT ME</h2>
+<p>${summary}</p>
+
+<h2>EDUCATION</h2>
+<p>${education}</p>
+
+<h2>WORK EXPERIENCE</h2>
+<p>${experience}</p>
+
+<h2>SKILLS</h2>
+<ul>
+${skills.map(skill => `<li>${skill}</li>`).join("")}
+</ul>
+
+</div>
+`;
+
+document.getElementById("resume-paper").innerHTML = resumeHTML;
+
+/* Hide entire main page */
+document.getElementById("mainCard").style.display="none";
+
+/* Show preview page */
+document.getElementById("section-preview").style.display="block";
+
+/* Scroll to preview */
+window.scrollTo(0,0);
+
+}
+function downloadResume(){
+
+const resume = document.getElementById("resume-paper").innerHTML;
+
+const newWindow = window.open('', '', 'width=900,height=700');
+
+newWindow.document.write(`
+<html>
+<head>
+<title>Resume</title>
+<style>
+body{
+font-family:Arial;
+padding:40px;
+}
+</style>
+</head>
+
+<body>
+${resume}
+</body>
+
+</html>
+`);
+
+newWindow.document.close();
+
+newWindow.print();
+
+}
+function goBack(){
+
+document.getElementById("section-preview").style.display="none";
+
+document.getElementById("mainCard").style.display="block";
+
+}
 
 </script>
 
